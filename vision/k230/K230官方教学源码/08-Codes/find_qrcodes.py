@@ -1,0 +1,78 @@
+# Data Matrices Example
+#
+# This example shows off how easy it is to detect data matrices.
+import time, math, os, gc, sys
+
+from machine import Pin
+from media.sensor import *
+from media.display import *
+from media.media import *
+
+DETECT_WIDTH = 320
+DETECT_HEIGHT = 240
+
+sensor = None
+
+try:
+    # construct a Sensor object with default configure
+    sensor = Sensor(width = DETECT_WIDTH, height = DETECT_HEIGHT)
+
+    # sensor reset
+    sensor.reset()
+
+    # set hmirror
+    # sensor.set_hmirror(False)
+
+    # sensor vflip
+    # sensor.set_vflip(False)
+
+    # set chn0 output size
+    sensor.set_framesize(width = DETECT_WIDTH, height = DETECT_HEIGHT, crop = True)
+    # set chn0 output format
+    sensor.set_pixformat(Sensor.GRAYSCALE)
+
+    # use lcd as display output
+    # 打开LCD屏背光灯
+    lcd_backlight = Pin(25,Pin.OUT, pull=Pin.PULL_NONE, drive=7)
+    lcd_backlight.value(1)
+    Display.init(type=Display.JD9852, width=DETECT_WIDTH, height=DETECT_HEIGHT, to_ide=True)
+
+    # use IDE as output
+    # Display.init(Display.VIRT, width = DETECT_WIDTH, height = DETECT_HEIGHT, fps = 100, to_ide = True)
+
+
+    # sensor start run
+    sensor.run()
+
+    fps = time.clock()
+
+    while True:
+        fps.tick()
+
+        # check if should exit.
+        os.exitpoint()
+        img = sensor.snapshot()
+
+        for code in img.find_qrcodes():
+            x, y, w, h = code.rect()
+            img.draw_rectangle([x, y, w, h], color=(255, 0, 0))
+            print("QR:", code.payload(), "Rect:", x, y, w, h)
+
+        # draw result to screen
+        Display.show_image(img)
+        gc.collect()
+
+        print(fps.fps())
+except KeyboardInterrupt as e:
+    print(f"user stop")
+except BaseException as e:
+    print(f"Exception '{e}'")
+finally:
+    # sensor stop run
+    if isinstance(sensor, Sensor):
+        sensor.stop()
+    # deinit display
+    Display.deinit()
+
+    os.exitpoint(os.EXITPOINT_ENABLE_SLEEP)
+    time.sleep_ms(100)
