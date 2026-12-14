@@ -1,0 +1,8 @@
+id: xcs111
+name: 电赛1
+version: 1.0.0
+author: xcs
+icon: ''
+desc: 无
+files:
+  - main.py

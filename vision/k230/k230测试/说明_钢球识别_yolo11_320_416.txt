@@ -1,0 +1,32 @@
+﻿钢球 YOLO11：416x416 + 小字号标识说明
+
+本次输出文件：
+1. steel_ball_yolo11_416_count_center_small_label.py
+   - 416x416 模型专用上板脚本；
+   - 数量统计、中心点坐标、小字号标识；
+   - 默认模型路径：/sdcard/steel_ball/steel_ball_yolo11_416.kmodel。
+
+2. steel_ball_yolo11_320_count_center_small_label.py
+   - 当前 320x320 模型可直接使用的“小字号标识”版本；
+   - 如果你还没转好 416 模型，先用这个。
+
+3. convert_steel_ball_to_416.py
+   - 给你在电脑 YOLO/nncase 环境里运行的 416 转换脚本；
+   - 运行后会生成：C:/Users/Xuchengshuo/Desktop/XHAL-storage/vision/Yolo/k230_deploy/steel_ball_yolo11_416.kmodel。
+
+重要：
+- 416 上板脚本必须搭配 416x416 kmodel；
+- 不能把 320x320 的 kmodel 直接配 416 的 py 文件运行；
+- 如果只想先让 steel_ball 标识变小，请直接使用 320 小字号版本。
+
+小字号相关参数：
+- label_font_size = 14
+- count_font_size = 22
+- show_class_name = False
+
+如果你想显示 steel_ball，但字体小一些，把脚本里改成：
+show_class_name = True
+
+如果还是嫌大，把：
+label_font_size = 12
+count_font_size = 18

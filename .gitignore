@@ -1,0 +1,18 @@
+# datasets / weights / training outputs
+vision/Yolo/dataset/
+vision/Yolo/外部/
+vision/Yolo/runs/
+vision/Yolo/models/
+vision/Yolo/tools/calibration_data/
+vision/Yolo/tools/test_yolov8/
+vision/k230/备份/
+vision/maixcan/dist/
+
+# caches / IDE
+**/__pycache__/
+*.pyc
+*.pyo
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
